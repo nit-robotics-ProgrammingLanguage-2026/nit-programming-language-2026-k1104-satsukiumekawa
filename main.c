@@ -1,31 +1,113 @@
 #include <stdio.h>
 
-void f(int *x, int *y)
+#define MAX_SIZE 100
+
+void swapValues(int *first, int *second)
 {
-    int t = *x;
-    *x = *y;
-    *y = t;
+    int temporary = *first;
+    *first = *second;
+    *second = temporary;
 }
 
 int main(void)
 {
-    int n, a[100], i, j, k;
-    if (scanf("%d", &n) != 1) return 0;
-    for (i = 0; i < n; i++) scanf("%d", &a[i]);
-    for (i = 0; i < n - 1; i++)
+    int count;
+    int numbers[MAX_SIZE];
+
+    if (scanf("%d", &count) != 1) return 0;
+
+    for (int index = 0; index < count; index++)
     {
-        k = i;
-        for (j = i + 1; j < n; j++)
+        scanf("%d", &numbers[index]);
+    }
+
+    // 配列の中から最小値を探して順番に並べる
+    for (int current = 0; current < count - 1; current++)
+    {
+        int minimumIndex = current;
+
+        for (int search = current + 1; search < count; search++)
         {
-            if (a[j] < a[k]) k = j;
+            if (numbers[search] < numbers[minimumIndex])
+            {
+                minimumIndex = search;
+            }
         }
-        if (k != i) f(&a[i], &a[k]);
+
+        // 最小値が別の位置にあれば値を交換する
+        if (minimumIndex != current)
+        {
+            swapValues(&numbers[current], &numbers[minimumIndex]);
+        }
     }
-    for (i = 0; i < n; i++)
+
+    for (int index = 0; index < count; index++)
     {
-        printf("%d", a[i]);
-        if (i < n - 1) printf(" ");
+        printf("%d", numbers[index]);
+
+        if (index < count - 1)
+        {
+            printf(" ");
+        }
     }
+
     printf("\n");
+
+    return 0;
+}#include <stdio.h>
+
+#define MAX_SIZE 100
+
+void swapValues(int *first, int *second)
+{
+    int temporary = *first;
+    *first = *second;
+    *second = temporary;
+}
+
+int main(void)
+{
+    int count;
+    int numbers[MAX_SIZE];
+
+    if (scanf("%d", &count) != 1) return 0;
+
+    for (int index = 0; index < count; index++)
+    {
+        scanf("%d", &numbers[index]);
+    }
+
+    // 配列の中から最小値を探して順番に並べる
+    for (int current = 0; current < count - 1; current++)
+    {
+        int minimumIndex = current;
+
+        for (int search = current + 1; search < count; search++)
+        {
+            if (numbers[search] < numbers[minimumIndex])
+            {
+                minimumIndex = search;
+            }
+        }
+
+        // 最小値が別の位置にあれば値を交換する
+        if (minimumIndex != current)
+        {
+            swapValues(&numbers[current], &numbers[minimumIndex]);
+        }
+    }
+
+    for (int index = 0; index < count; index++)
+    {
+        printf("%d", numbers[index]);
+
+        if (index < count - 1)
+        {
+            printf(" ");
+        }
+    }
+
+    printf("\n");
+
     return 0;
 }
